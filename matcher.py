@@ -1,4 +1,5 @@
 import numpy as np
+import os
 import faiss
 import pickle
 import re
@@ -6,6 +7,11 @@ from sentence_transformers import SentenceTransformer
 
 INDEX_PATH = "faiss_index.bin"
 JOBS_PATH = "jobs_data.pkl"
+
+if not os.path.exists(INDEX_PATH) or not os.path.exists(JOBS_PATH):
+    from embedder import build_index
+    print("Index not found. Building...")
+    build_index()
 
 # Load once
 model = SentenceTransformer("all-MiniLM-L6-v2")
